@@ -1,11 +1,1929 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <!-- =========================================================================
+       META TAGS & DOCUMENT CONFIGURATION
+       Noble Ocean Shipping Co., Ltd. (Myanmar) — Maritime Crewing & Ship Management
+       ========================================================================= -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noble Ocean Shipping Co., Ltd. | Myanmar Seafarer Crewing &amp; Ship Management</title>
+
+  <!-- =========================================================================
+       BOOTSTRAP 5.3 CSS FRAMEWORK (via official jsDelivr CDN)
+       Provides responsive 12-column grid, navbar, carousel, cards, and modals
+       ========================================================================= -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+
+  <!-- =========================================================================
+       BOOTSTRAP ICONS (Lightweight vector icon font for UI badges & buttons)
+       ========================================================================= -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  />
+
+  <!-- =========================================================================
+       CUSTOM STYLESHEET (Embedded so everything lives in ONE file)
+       ========================================================================= -->
+  <style>
+    /* -------------------------------------------------------------------------
+       1. CSS CUSTOM PROPERTIES (COLOR PALETTE & DESIGN TOKENS)
+       Edit these variables to adjust Noble Ocean Shipping's brand colors globally
+       ------------------------------------------------------------------------- */
+    :root {
+      --navy-deep: #07192f;       /* Primary maritime dark blue */
+      --navy-mid: #0e2d52;        /* Secondary ocean blue */
+      --ocean-teal: #0ea5a4;      /* Modern maritime accent teal */
+      --signal-gold: #f59e0b;     /* High-visibility maritime gold/amber */
+      --surface-light: #f4f7fb;   /* Clean off-white background */
+      --switcher-height: 60px;    /* Height reserved for the top design switcher */
+    }
+
+    /* Prevent accidental horizontal scroll on mobile devices */
+    html, body {
+      overflow-x: hidden;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--surface-light);
+      color: #0f172a;
+      scroll-behavior: smooth;
+    }
+
+    /* Push page content down so the fixed Design Switcher never covers navbars */
+    body {
+      padding-top: var(--switcher-height);
+    }
+
+    /* -------------------------------------------------------------------------
+       2. TOP FLOATING DESIGN SWITCHER BAR
+       Allows instant toggling between Design 1, Design 2, and Design 3
+       ------------------------------------------------------------------------- */
+    .design-switcher-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      min-height: var(--switcher-height);
+      background: rgba(7, 25, 47, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      z-index: 1080;
+      padding: 0.5rem 1rem;
+    }
+
+    /* Ensure Bootstrap modals appear cleanly above the top switcher bar */
+    .modal {
+      z-index: 1095;
+    }
+    .modal-backdrop {
+      z-index: 1090;
+    }
+
+    .switcher-btn {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.05);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .switcher-btn:hover {
+      color: #ffffff;
+      border-color: var(--ocean-teal);
+      background: rgba(14, 165, 164, 0.2);
+    }
+
+    /* Highlighted state for the currently active layout button */
+    .switcher-btn.active {
+      background: var(--ocean-teal);
+      border-color: var(--ocean-teal);
+      color: #ffffff;
+      box-shadow: 0 0 15px rgba(14, 165, 164, 0.45);
+    }
+
+    /* -------------------------------------------------------------------------
+       3. DESIGN VISIBILITY CONTROLLER
+       Each layout wrapper is hidden unless it receives `.active-design`
+       ------------------------------------------------------------------------- */
+    .design-view {
+      display: none;
+      animation: fadeInView 0.35s ease-in-out;
+    }
+
+    .design-view.active-design {
+      display: block;
+    }
+
+    @keyframes fadeInView {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       4. SHARED COMPONENT STYLES (Cards, Buttons, Animations)
+       ------------------------------------------------------------------------- */
+    .bg-navy {
+      background-color: var(--navy-deep) !important;
+    }
+
+    .text-teal {
+      color: var(--ocean-teal) !important;
+    }
+
+    .btn-teal {
+      background-color: var(--ocean-teal);
+      border-color: var(--ocean-teal);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .btn-teal:hover {
+      background-color: #0b8c8b;
+      border-color: #0b8c8b;
+      color: #ffffff;
+    }
+
+    .btn-gold {
+      background-color: var(--signal-gold);
+      border-color: var(--signal-gold);
+      color: #07192f;
+      font-weight: 700;
+    }
+
+    .btn-gold:hover {
+      background-color: #d97706;
+      border-color: #d97706;
+      color: #07192f;
+    }
+
+    /* Subtle hover elevation for job and feature cards */
+    .maritime-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      background: #ffffff;
+    }
+
+    .maritime-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(7, 25, 47, 0.08);
+      border-color: var(--ocean-teal);
+    }
+
+    /* Gentle wave & bobbing animation for SVG ships in Designs 2 & 3 */
+    @keyframes gentleWave {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(-14px); }
+    }
+    .svg-wave-animate {
+      animation: gentleWave 6s ease-in-out infinite;
+    }
+
+    @keyframes shipBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .svg-ship-bob {
+      animation: shipBob 5s ease-in-out infinite;
+    }
+
+    /* -------------------------------------------------------------------------
+       5. DESIGN 1 SPECIFIC STYLES: FULL-SCREEN PHOTO SLIDESHOW HERO
+       Uses your existing photo paths with smooth crossfade + Ken Burns zoom
+       ------------------------------------------------------------------------- */
+    .d1-hero {
+      position: relative;
+      min-height: calc(100vh - var(--switcher-height));
+      background: linear-gradient(180deg, #041021 0%, #0b2647 52%, #114068 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      color: #ffffff;
+    }
+
+    /* Full-bleed background carousel layer */
+    .d1-photo-bg-carousel {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .d1-photo-bg-carousel .carousel,
+    .d1-photo-bg-carousel .carousel-inner,
+    .d1-photo-bg-carousel .carousel-item {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Responsive cover fitting + gentle cinematic zoom on your 3 hero photos */
+    .d1-hero-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      animation: kenBurnsZoom 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes kenBurnsZoom {
+      0%   { transform: scale(1); }
+      100% { transform: scale(1.08); }
+    }
+
+    /* Balanced dark ocean gradient overlay so text remains crisp over bright photos */
+    .d1-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(4, 16, 33, 0.72) 0%,
+        rgba(7, 25, 47, 0.50) 46%,
+        rgba(4, 16, 33, 0.86) 100%
+      );
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Foreground content layer above photos and overlay */
+    .d1-hero-content {
+      position: relative;
+      z-index: 3;
+    }
+
+    /* Frosted glass search container */
+    .d1-glass-panel {
+      background: rgba(7, 25, 47, 0.58);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 16px;
+    }
+
+    /* Interactive photo thumbnail switcher buttons inside Design 1 Hero */
+    .d1-thumb-btn {
+      width: 68px;
+      height: 46px;
+      padding: 0;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #07192f;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      opacity: 0.72;
+    }
+
+    .d1-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .d1-thumb-btn:hover {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+
+    .d1-thumb-btn.active-thumb {
+      border-color: var(--signal-gold);
+      opacity: 1;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.65);
+      transform: scale(1.06);
+    }
+
+    /* Gallery cards below the hero showcasing Noble Ocean crew & training highlights */
+    .d1-gallery-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      height: 320px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(7, 25, 47, 0.12);
+    }
+
+    .d1-gallery-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .d1-gallery-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .d1-gallery-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 1.25rem;
+      background: linear-gradient(180deg, transparent 0%, rgba(4, 16, 33, 0.92) 100%);
+      color: #ffffff;
+    }
+
+    /* -------------------------------------------------------------------------
+       6. DESIGN 2 SPECIFIC STYLES: RECRUITING & JOB PORTAL FOCUS
+       ------------------------------------------------------------------------- */
+    .d2-search-header {
+      background: linear-gradient(135deg, var(--navy-deep) 0%, #123a63 100%);
+      color: #ffffff;
+      border-bottom: 4px solid var(--ocean-teal);
+    }
+
+    .d2-filter-box {
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 18px 36px rgba(7, 25, 47, 0.14);
+      margin-top: -2.5rem;
+      position: relative;
+      z-index: 5;
+    }
+
+    .d2-salary-pill {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* -------------------------------------------------------------------------
+       7. DESIGN 3 SPECIFIC STYLES: SPLIT-SCREEN MODERN LAYOUT
+       ------------------------------------------------------------------------- */
+    .d3-split-section {
+      min-height: calc(100vh - var(--switcher-height) - 72px);
+    }
+
+    .d3-left-pane {
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .d3-right-pane {
+      background: linear-gradient(155deg, #06182e 0%, #0d3258 55%, #0c586b 100%);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      color: #ffffff;
+    }
+
+    .d3-floating-stat {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 0.75rem 1rem;
+    }
+
+    /* -------------------------------------------------------------------------
+       8. RESPONSIVE TWEAKS FOR MOBILE & SMALL TABLETS
+       ------------------------------------------------------------------------- */
+    @media (max-width: 767.98px) {
+      :root {
+        --switcher-height: 94px; /* Extra room when top switcher wraps on narrow phones */
+      }
+      .d1-hero {
+        min-height: auto;
+      }
+      .d2-filter-box {
+        margin-top: 1rem;
+      }
+      .d1-thumb-btn {
+        width: 54px;
+        height: 38px;
+      }
+    }
+  </style>
 </head>
 <body>
-    asdf
+
+  <!-- =========================================================================
+       REUSABLE SVG SYMBOL DEFINITIONS (Hidden sprite container)
+       Custom Noble Ocean Shipping (NOS) vector crest reused across all 3 designs
+       ========================================================================= -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+    <!-- NOBLE OCEAN SHIPPING (NOS) LOGO SYMBOL: Compass Ring + Anchor + Ocean Wave -->
+    <symbol id="brand-logo-svg" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="22" fill="#0e2d52" stroke="#0ea5a4" stroke-width="2.5" />
+      <path d="M24 3v4M24 41v4M3 24h4M41 24h4" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" />
+      <circle cx="24" cy="13" r="3" fill="none" stroke="#ffffff" stroke-width="2.2" />
+      <path d="M24 16v18M17 20h14" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" />
+      <path d="M13 27c0 6 5 9 11 9s11-3 11-9" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M11 29l2-3 2 2M37 29l-2-3-2 2" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M10 38c3-2 6-2 9 0s6 2 10 0 6-2 9 0" fill="none" stroke="#0ea5a4" stroke-width="2.2" stroke-linecap="round" />
+    </symbol>
+  </svg>
+
+
+  <!-- =========================================================================
+       PERSISTENT TOP DESIGN SWITCHER BAR
+       Lets you preview & compare Design 1, Design 2, and Design 3 live
+       ========================================================================= -->
+  <div class="design-switcher-bar d-flex flex-wrap align-items-center justify-content-between gap-2">
+    <div class="d-flex align-items-center gap-2 text-white">
+      <span class="badge bg-warning text-dark fw-bold">NOS PREVIEW</span>
+      <span class="small fw-semibold d-none d-sm-inline">Switch Noble Ocean Layout:</span>
+    </div>
+
+    <!-- 3-Way Toggle Buttons (Controlled by JavaScript at bottom of file) -->
+    <div class="d-flex flex-wrap gap-2" role="group" aria-label="Switch Website Design">
+      <button
+        type="button"
+        class="btn btn-sm switcher-btn active"
+        data-target-design="design-1"
+      >
+        <i class="bi bi-images me-1"></i> Design 1: Full-Screen Photos
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-sm switcher-btn"
+        data-target-design="design-2"
+      >
+        <i class="bi bi-briefcase-fill me-1"></i> Design 2: Recruiting Focus
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-sm switcher-btn"
+        data-target-design="design-3"
+      >
+        <i class="bi bi-layout-split me-1"></i> Design 3: Split-Screen
+      </button>
+    </div>
+
+    <!-- Quick Action to open the Digital CV Apply Modal from any design -->
+    <button
+      type="button"
+      class="btn btn-sm btn-gold d-none d-lg-inline-flex align-items-center gap-1"
+      data-bs-toggle="modal"
+      data-bs-target="#applyModal"
+      onclick="openApplyModal('Noble Ocean Standby Pool Crew Registration')"
+    >
+      <i class="bi bi-file-earmark-person"></i> Submit Digital CV
+    </button>
+  </div>
+
+
+  <!-- =========================================================================
+       =========================================================================
+       DESIGN 1: FULL-SCREEN LAYOUT USING YOUR EXACT PHOTO FILE PATHS
+       Features:
+         - Full-viewport crossfading background slideshow (paths UNTOUCHED)
+         - Noble Ocean Shipping Co., Ltd. branding, Vision, Mission & Values
+         - NOS Training & Departure Projects + Live Vacancy Board
+       =========================================================================
+       ========================================================================= -->
+  <div id="design-1" class="design-view active-design">
+
+    <!-- FULL-SCREEN HERO SECTION (100vh) -->
+    <section class="d1-hero">
+
+      <!-- =====================================================================
+           FULL-SCREEN PHOTO BACKGROUND CAROUSEL
+           (All existing image paths kept 100% untouched as requested!)
+           ===================================================================== -->
+      <div class="d1-photo-bg-carousel">
+        <div
+          id="d1PhotoCarousel"
+          class="carousel slide carousel-fade h-100 w-100"
+          data-bs-ride="carousel"
+          data-bs-interval="5000"
+          data-bs-pause="false"
+        >
+          <div class="carousel-inner h-100 w-100">
+            <!-- PHOTO 1 (Untouched path) -->
+            <div class="carousel-item active h-100 w-100">
+              <img
+                src="images/Untitled design.png"
+                class="d1-hero-photo"
+                alt="Noble Ocean Shipping full-screen maritime showcase 1"
+              />
+            </div>
+
+            <!-- PHOTO 2 (Untouched path) -->
+            <div class="carousel-item h-100 w-100">
+              <img
+                src="images/Untitled design (1).png"
+                class="d1-hero-photo"
+                alt="Noble Ocean Shipping full-screen maritime showcase 2"
+              />
+            </div>
+
+            <!-- PHOTO 3 (Untouched path) -->
+            <div class="carousel-item h-100 w-100">
+              <img
+                src="images/Untitled design (2).png"
+                class="d1-hero-photo"
+                alt="Noble Ocean Shipping full-screen maritime showcase 3"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- High-Contrast Dark Gradient Overlay for Crisp Readability -->
+      <div class="d1-hero-overlay"></div>
+
+      <!-- DESIGN 1 TRANSPARENT NAVBAR -->
+      <nav class="navbar navbar-expand-lg navbar-dark d1-hero-content pt-3">
+        <div class="container">
+          <!-- SVG Brand Logo + Noble Ocean Shipping Name -->
+          <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#">
+            <svg width="42" height="42"><use href="#brand-logo-svg"></use></svg>
+            <div class="lh-1">
+              <span class="d-block fs-5">NOBLE OCEAN</span>
+              <small class="text-info fw-normal" style="font-size: 0.68rem; letter-spacing: 1.5px;">SHIPPING CO., LTD. &bull; MYANMAR</small>
+            </div>
+          </a>
+
+          <!-- Mobile Hamburger Toggle -->
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#d1Navbar">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <!-- Navigation Links matching Noble Ocean's core sections -->
+          <div class="collapse navbar-collapse" id="d1Navbar">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3 mt-3 mt-lg-0">
+              <li class="nav-item"><a class="nav-link text-white" href="#d1-about">About NOS</a></li>
+              <li class="nav-item"><a class="nav-link text-white" href="#d1-gallery">Projects &amp; Training</a></li>
+              <li class="nav-item"><a class="nav-link text-white" href="#d1-vacancies">Vacancies</a></li>
+              <li class="nav-item"><a class="nav-link text-white" href="#shared-footer">Contact Us</a></li>
+              <li class="nav-item">
+                <a
+                  href="https://web.facebook.com/nobleocean"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-outline-light btn-sm px-3 py-2"
+                >
+                  <i class="bi bi-facebook me-1"></i> Facebook
+                </a>
+              </li>
+              <li class="nav-item">
+                <button
+                  class="btn btn-teal btn-sm px-3 py-2"
+                  data-bs-toggle="modal"
+                  data-bs-target="#applyModal"
+                  onclick="openApplyModal('Noble Ocean Seafarer Pool Registration')"
+                >
+                  <i class="bi bi-person-plus-fill me-1"></i> Apply / Join Pool
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+      <!-- DESIGN 1 CENTER HERO MESSAGE, SEARCH BAR & INTERACTIVE PHOTO SWITCHER -->
+      <div class="container d1-hero-content my-auto py-5">
+        <div class="row justify-content-center text-center">
+          <div class="col-lg-9">
+            <!-- Noble Ocean Compliance & Location Pill -->
+            <span class="badge rounded-pill px-3 py-2 mb-3 bg-dark bg-opacity-50 border border-warning text-white">
+              <i class="bi bi-shield-check text-warning me-1"></i>
+              Top-Tier Third-Party Ship Manager &amp; Crew Manning &bull; Yangon, Myanmar
+            </span>
+
+            <h1 class="display-4 fw-bold mb-3" style="text-shadow: 0 4px 18px rgba(0,0,0,0.55);">
+              Welcome to <span class="text-info">Noble Ocean Shipping</span> Co., Ltd.
+            </h1>
+            <p class="lead text-light mb-4 px-md-4" style="text-shadow: 0 2px 10px rgba(0,0,0,0.6);">
+              Our people are at the heart of all we do. Focused on safety, digitalization, and sustainability—connecting skilled Myanmar Deck &amp; Engine Officers, Ratings, and Standby Pool Crew with global fleets.
+            </p>
+
+            <!-- Quick Search Bar inside Frosted Glass Panel -->
+            <div class="d1-glass-panel p-3 p-md-4 text-start shadow-lg">
+              <div class="row g-2 align-items-end">
+                <div class="col-md-4">
+                  <label class="form-label small text-light fw-semibold mb-1">Select Rank</label>
+                  <select id="d1QuickRank" class="form-select">
+                    <option value="ALL">All Ranks (Deck &amp; Engine)</option>
+                    <option value="Master">Master / Captain</option>
+                    <option value="Chief Officer">Chief Officer</option>
+                    <option value="2nd Officer">2nd / 3rd Officer</option>
+                    <option value="Chief Engineer">Chief Engineer</option>
+                    <option value="2nd Engineer">2nd / 3rd Engineer</option>
+                    <option value="Deck/Engine Ratings">AB / Oiler / Ratings</option>
+                  </select>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label small text-light fw-semibold mb-1">Vessel Type</label>
+                  <select id="d1QuickVessel" class="form-select">
+                    <option value="ALL">All NOS Vessel Types</option>
+                    <option value="Oil/Chem Tanker">Oil / Chemical Tanker</option>
+                    <option value="Bulk Carrier">Bulk Carrier</option>
+                    <option value="Container">Container Vessel</option>
+                    <option value="General Cargo">General Cargo Vessel</option>
+                  </select>
+                </div>
+                <div class="col-md-4 d-grid">
+                  <button type="button" class="btn btn-gold py-2" onclick="runDesign1Search()">
+                    <i class="bi bi-search me-1"></i> Search NOS Vacancies
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- =================================================================
+                 INTERACTIVE FULL-SCREEN PHOTO THUMBNAIL CONTROLS
+                 (All existing thumbnail paths kept 100% untouched!)
+                 ================================================================= -->
+            <div class="d-flex flex-wrap align-items-center justify-content-center gap-2 mt-4">
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-light rounded-circle"
+                style="width: 36px; height: 36px;"
+                data-bs-target="#d1PhotoCarousel"
+                data-bs-slide="prev"
+                aria-label="Previous background photo"
+              >
+                <i class="bi bi-chevron-left"></i>
+              </button>
+
+              <!-- Thumbnail 1 (Untouched path) -->
+              <button
+                type="button"
+                class="d1-thumb-btn active-thumb"
+                data-bs-target="#d1PhotoCarousel"
+                data-bs-slide-to="0"
+                data-thumb-index="0"
+                aria-label="Show Photo 1"
+              >
+                <img src="images/Untitled design.png" alt="Thumbnail 1" />
+              </button>
+
+              <!-- Thumbnail 2 (Untouched path) -->
+              <button
+                type="button"
+                class="d1-thumb-btn"
+                data-bs-target="#d1PhotoCarousel"
+                data-bs-slide-to="1"
+                data-thumb-index="1"
+                aria-label="Show Photo 2"
+              >
+                <img src="images/Untitled design (1).png" alt="Thumbnail 2" />
+              </button>
+
+              <!-- Thumbnail 3 (Untouched path) -->
+              <button
+                type="button"
+                class="d1-thumb-btn"
+                data-bs-target="#d1PhotoCarousel"
+                data-bs-slide-to="2"
+                data-thumb-index="2"
+                aria-label="Show Photo 3"
+              >
+                <img src="images/Untitled design (2).png" alt="Thumbnail 3" />
+              </button>
+
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-light rounded-circle"
+                style="width: 36px; height: 36px;"
+                data-bs-target="#d1PhotoCarousel"
+                data-bs-slide="next"
+                aria-label="Next background photo"
+              >
+                <i class="bi bi-chevron-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DESIGN 1 BOTTOM KPI & DIRECT CREWING HIGHLIGHTS BAR -->
+      <div class="d1-hero-content border-top border-white border-opacity-10 bg-dark bg-opacity-75 py-3">
+        <div class="container">
+          <div class="row text-center g-3">
+            <div class="col-6 col-md-3">
+              <div class="fs-5 fw-bold text-warning">4 Fleet Sectors</div>
+              <div class="small text-light opacity-75">Tanker, Bulk, Container &amp; General Cargo</div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="fs-5 fw-bold text-info">5-Day + Zoom</div>
+              <div class="small text-light opacity-75">NOS Pre-Joining &amp; Interview Training</div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="fs-5 fw-bold text-white">Direct Digital</div>
+              <div class="small text-light opacity-75">Viber, WhatsApp, WeChat &amp; Skype</div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="fs-5 fw-bold text-success">09420013192</div>
+              <div class="small text-light opacity-75">Yangon Crewing Operations Desk</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         DESIGN 1 PHOTO SHOWCASE STRIP: NOS PROJECTS & CREW TRAINING
+         (All existing gallery paths kept 100% untouched!)
+         ======================================================================= -->
+    <section id="d1-gallery" class="py-5" style="background-color: var(--surface-light);">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
+          <div>
+            <span class="text-teal fw-bold text-uppercase small">Our Projects &amp; Crew Deployments</span>
+            <h2 class="fw-bold mb-0">Inside Noble Ocean Shipping (NOS)</h2>
+          </div>
+          <span class="small text-secondary">Click any highlight to preview full-screen above</span>
+        </div>
+
+        <div class="row g-4">
+          <!-- Gallery Photo 1 (Untouched path: images/crewstanded.png) -->
+          <div class="col-md-4">
+            <div class="d1-gallery-card" onclick="jumpToHeroSlide(0)">
+              <img src="images/crewstanded.png" alt="Noble Ocean Shipping Crew Departures" />
+              <div class="d1-gallery-caption">
+                <span class="badge bg-warning text-dark mb-1">01 &bull; FLEET DEPLOYMENTS</span>
+                <h5 class="fw-bold mb-1">Singapore &amp; Bangladesh Joinings</h5>
+                <small class="opacity-75">Crews deployed to Oil/Chemical Tanker, Bulk &amp; Container fleets</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gallery Photo 2 (Untouched path: images/crewondeck.jpg) -->
+          <div class="col-md-4">
+            <div class="d1-gallery-card" onclick="jumpToHeroSlide(1)">
+              <img src="images/crewondeck.jpg" alt="Noble Ocean Maritime Training Program" />
+              <div class="d1-gallery-caption">
+                <span class="badge bg-info text-dark mb-1">02 &bull; NOS TRAINING</span>
+                <h5 class="fw-bold mb-1">5-Day Course + Night Zoom Prep</h5>
+                <small class="opacity-75">English speaking, safety knowledge &amp; shipowner interview coaching</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gallery Photo 3 (Untouched path: images/crewstanded.png) -->
+          <div class="col-md-4">
+            <div class="d1-gallery-card" onclick="jumpToHeroSlide(2)">
+              <img src="images/crewstanded.png" alt="Noble Ocean Standby Pool Crew" />
+              <div class="d1-gallery-caption">
+                <span class="badge bg-success mb-1">03 &bull; STANDBY POOL</span>
+                <h5 class="fw-bold mb-1">Dedicated Myanmar Pool Crew</h5>
+                <small class="opacity-75">Pre-vetted certificates &amp; CV packs ready for immediate principal approval</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESIGN 1 BELOW-THE-FOLD: FEATURED NOBLE OCEAN VACANCIES -->
+    <section id="d1-vacancies" class="py-5 bg-white">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
+          <div>
+            <span class="text-teal fw-bold text-uppercase small">Live NOS Crewing Board</span>
+            <h2 class="fw-bold mb-0">Current Vacancies &amp; Pool Crew Openings</h2>
+          </div>
+          <button class="btn btn-outline-primary btn-sm" onclick="switchDesign('design-2')">
+            Open Full Recruiting Portal <i class="bi bi-arrow-right ms-1"></i>
+          </button>
+        </div>
+
+        <!-- Populated dynamically from the shared JS vacancies array -->
+        <div id="d1JobGrid" class="row g-4"></div>
+      </div>
+    </section>
+
+    <!-- DESIGN 1 ABOUT, VISION, MISSION & VALUES (Directly from nobleoceanshipping.com) -->
+    <section id="d1-about" class="py-5" style="background-color: var(--surface-light);">
+      <div class="container">
+        <div class="row g-4 align-items-stretch">
+          <!-- Left Column: About + Vision + Mission -->
+          <div class="col-lg-7">
+            <div class="p-4 p-lg-5 bg-white rounded-4 border h-100 shadow-sm">
+              <span class="text-teal fw-bold text-uppercase small">About Noble Ocean Shipping Co., Ltd.</span>
+              <h2 class="fw-bold mb-3">Our People Are at the Heart of All We Do</h2>
+              <p class="text-secondary">
+                Noble Ocean Shipping Company is a top-tier third-party ship manager and crew manning agency based in Yangon, Myanmar. Through our team's expertise at sea and onshore, we optimize vessel crew deployment, supply qualified Myanmar seafarers, and make key crewing data and certificates seamlessly accessible to shipowners.
+              </p>
+
+              <!-- Vision Box -->
+              <div class="p-3 rounded-3 bg-light border-start border-4 border-info mb-3">
+                <h6 class="fw-bold text-dark mb-1"><i class="bi bi-eye-fill text-teal me-2"></i>Our Vision</h6>
+                <p class="small text-secondary mb-0">
+                  To be recognized globally as a leader in state-of-the-art ship management, crewing, and maritime training services.
+                </p>
+              </div>
+
+              <!-- Mission List -->
+              <div class="p-3 rounded-3 bg-light border-start border-4 border-warning">
+                <h6 class="fw-bold text-dark mb-2"><i class="bi bi-bullseye text-warning me-2"></i>Our Mission</h6>
+                <ul class="small text-secondary mb-0 ps-3">
+                  <li class="mb-1">Be a pioneer in the field of maritime training.</li>
+                  <li class="mb-1">Provide top-quality training programs for maritime industry personnel.</li>
+                  <li>Operate as a reliable, ethical, and socially responsible maritime education and crewing provider.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Core Values + Vessels We Crew -->
+          <div class="col-lg-5">
+            <div class="p-4 p-lg-5 bg-navy text-white rounded-4 shadow h-100 d-flex flex-column justify-content-between">
+              <div>
+                <h5 class="fw-bold text-warning mb-3"><i class="bi bi-gem me-2"></i>Our Core Values</h5>
+                <div class="d-flex flex-column gap-2 mb-4">
+                  <div class="p-3 rounded-3 bg-white bg-opacity-10">
+                    <div class="fw-bold text-info">1. Integrity</div>
+                    <small class="opacity-75">Transparent, ethical recruitment for both seafarers and shipowners.</small>
+                  </div>
+                  <div class="p-3 rounded-3 bg-white bg-opacity-10">
+                    <div class="fw-bold text-success">2. Sustainability</div>
+                    <small class="opacity-75">Safe vessel operations and long-term maritime career development.</small>
+                  </div>
+                  <div class="p-3 rounded-3 bg-white bg-opacity-10">
+                    <div class="fw-bold text-warning">3. Tradition &amp; Innovation</div>
+                    <small class="opacity-75">Combining proven seamanship with modern digital crewing systems.</small>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Fleet Sectors Summary -->
+              <div class="border-top border-white border-opacity-10 pt-3">
+                <div class="small text-uppercase text-info fw-bold mb-2">Vessels We Crew</div>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="badge bg-white bg-opacity-10 fw-normal px-2 py-1">Oil / Chem Tankers</span>
+                  <span class="badge bg-white bg-opacity-10 fw-normal px-2 py-1">Bulk Carriers</span>
+                  <span class="badge bg-white bg-opacity-10 fw-normal px-2 py-1">Container Ships</span>
+                  <span class="badge bg-white bg-opacity-10 fw-normal px-2 py-1">General Cargo</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <!-- END OF DESIGN 1 -->
+
+
+  <!-- =========================================================================
+       =========================================================================
+       DESIGN 2: RECRUITING & JOB BOARD FOCUS
+       Best for: High-volume Myanmar crew hiring, filtering vacancies & Facebook traffic
+       =========================================================================
+       ========================================================================= -->
+  <div id="design-2" class="design-view">
+
+    <!-- DESIGN 2 UTILITY NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top" style="top: var(--switcher-height);">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-dark" href="#">
+          <svg width="36" height="36"><use href="#brand-logo-svg"></use></svg>
+          <span>Noble Ocean <span class="text-teal">Crewing</span></span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#d2Navbar">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="d2Navbar">
+          <ul class="navbar-nav me-auto ms-lg-4 gap-lg-2">
+            <li class="nav-item"><a class="nav-link fw-semibold active" href="#d2-board">NOS Vacancies</a></li>
+            <li class="nav-item"><a class="nav-link" href="#d2-training">NOS Training</a></li>
+            <li class="nav-item"><a class="nav-link" href="#d2-employers">For Shipowners</a></li>
+            <li class="nav-item"><a class="nav-link" href="#shared-footer">Yangon Office</a></li>
+          </ul>
+          <div class="d-flex flex-wrap gap-2 mt-3 mt-lg-0">
+            <!-- Direct WhatsApp / Phone link to Noble Ocean's real number -->
+            <a href="https://wa.me/959420013192" target="_blank" rel="noopener noreferrer" class="btn btn-outline-success btn-sm">
+              <i class="bi bi-whatsapp me-1"></i> 09-420013192
+            </a>
+            <a href="https://web.facebook.com/nobleocean" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm">
+              <i class="bi bi-facebook me-1"></i> FB Page
+            </a>
+            <button
+              class="btn btn-teal btn-sm px-3"
+              data-bs-toggle="modal"
+              data-bs-target="#applyModal"
+              onclick="openApplyModal('Noble Ocean Online CV & Certificates Submission')"
+            >
+              <i class="bi bi-upload me-1"></i> Submit CV Online
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- DESIGN 2 RECRUITING HERO BANNER WITH INLINE SVG SHIP -->
+    <header class="d2-search-header py-5">
+      <div class="container pb-4">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <div class="d-inline-flex align-items-center gap-2 bg-white bg-opacity-10 rounded-pill px-3 py-1 mb-3 small">
+              <span class="badge bg-success rounded-pill">HIRING NOW</span>
+              <span>Noble Ocean Shipping Co., Ltd. &bull; Myanmar Seafarer Crewing Desk</span>
+            </div>
+            <h1 class="display-5 fw-bold mb-3">Myanmar Deck &amp; Engine Crew Recruitment.</h1>
+            <p class="lead opacity-75 mb-4">
+              Active vacancies for Oil/Chemical Tankers, Bulk Carriers, Container, and General Cargo vessels—plus ongoing Standby Pool Crew intake. Submit your scanned certificates and CV online or via Viber, WhatsApp, WeChat, and Skype.
+            </p>
+            <div class="d-flex flex-wrap gap-3 small">
+              <span><i class="bi bi-check-circle-fill text-warning me-1"></i> Direct Shipowner Interviews</span>
+              <span><i class="bi bi-check-circle-fill text-warning me-1"></i> 5-Day Pre-Joining Training</span>
+              <span><i class="bi bi-check-circle-fill text-warning me-1"></i> Viber / WhatsApp / WeChat Support</span>
+            </div>
+          </div>
+
+          <!-- DESIGN 2 CUSTOM SVG ILLUSTRATION: NOS CARRIER & VERIFIED CREW CARD -->
+          <div class="col-lg-5">
+            <svg
+              viewBox="0 0 520 270"
+              width="100%"
+              xmlns="http://www.w3.org/2000/svg"
+              class="rounded-4 shadow-lg"
+              aria-label="SVG illustration of Noble Ocean Shipping vessel and verified crew badge"
+            >
+              <defs>
+                <linearGradient id="d2CardBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0b2545" />
+                  <stop offset="100%" stop-color="#134e6f" />
+                </linearGradient>
+              </defs>
+              <rect width="520" height="270" rx="16" fill="url(#d2CardBg)" />
+              <g stroke="#ffffff" stroke-opacity="0.07" stroke-width="1">
+                <line x1="0" y1="60" x2="520" y2="60" />
+                <line x1="0" y1="120" x2="520" y2="120" />
+                <line x1="0" y1="180" x2="520" y2="180" />
+                <line x1="130" y1="0" x2="130" y2="270" />
+                <line x1="260" y1="0" x2="260" y2="270" />
+                <line x1="390" y1="0" x2="390" y2="270" />
+              </g>
+              <g class="svg-ship-bob">
+                <circle cx="145" cy="146" r="24" fill="#cbd5e1" stroke="#475569" stroke-width="2" />
+                <circle cx="202" cy="146" r="24" fill="#e2e8f0" stroke="#475569" stroke-width="2" />
+                <circle cx="259" cy="146" r="24" fill="#cbd5e1" stroke="#475569" stroke-width="2" />
+                <rect x="295" y="102" width="42" height="58" rx="2" fill="#f8fafc" />
+                <rect x="300" y="112" width="32" height="8" fill="#0f172a" />
+                <rect x="342" y="114" width="16" height="44" fill="#0ea5a4" />
+                <rect x="342" y="114" width="16" height="9" fill="#f59e0b" />
+                <path d="M72 158 L374 158 L362 195 L108 195 C90 185 80 172 72 158 Z" fill="#0f172a" />
+                <path d="M98 184 L365 184 L360 198 L108 198 Z" fill="#dc2626" />
+                <text x="150" y="177" fill="#e2e8f0" font-size="10" font-weight="700" letter-spacing="2">NOBLE OCEAN (NOS)</text>
+              </g>
+              <path d="M0 198 Q 65 186, 130 198 T 260 198 T 390 198 T 520 198 L520 270 L0 270 Z" fill="#07223a" />
+              <path d="M0 225 Q 85 212, 170 225 T 340 225 T 520 225 L520 270 L0 270 Z" fill="#041526" />
+              <rect x="296" y="24" width="202" height="72" rx="10" fill="#ffffff" fill-opacity="0.95" />
+              <circle cx="323" cy="60" r="16" fill="#0ea5a4" />
+              <path d="M316 60 l5 5 l10 -11" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <text x="348" y="51" fill="#0f172a" font-size="12" font-weight="700">NOS Vetted Seafarers</text>
+              <text x="348" y="69" fill="#475569" font-size="10">CV &amp; Certs Sent to Owner</text>
+              <rect x="24" y="26" width="194" height="44" rx="8" fill="#f59e0b" />
+              <text x="36" y="45" fill="#07192f" font-size="11" font-weight="800">TANKER &bull; BULK &bull; CONTAINER</text>
+              <text x="36" y="60" fill="#07192f" font-size="10" font-weight="600">Deck, Engine &amp; Pool Crew</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- DESIGN 2 INTERACTIVE MULTI-FILTER SEARCH BAR -->
+    <section id="d2-board" class="pb-5">
+      <div class="container">
+        <div class="d2-filter-box p-3 p-md-4 mb-4 border">
+          <div class="row g-3 align-items-end">
+            <div class="col-md-3">
+              <label for="d2Keyword" class="form-label small fw-bold text-secondary">Keyword / Port / Requirement</label>
+              <input
+                type="text"
+                id="d2Keyword"
+                class="form-control"
+                placeholder="e.g. Tanker, Singapore, Pool..."
+                oninput="renderDesign2Jobs()"
+              />
+            </div>
+
+            <div class="col-sm-6 col-md-3">
+              <label for="d2RankFilter" class="form-label small fw-bold text-secondary">Rank</label>
+              <select id="d2RankFilter" class="form-select" onchange="renderDesign2Jobs()">
+                <option value="ALL">All Ranks</option>
+                <option value="Master">Master / Captain</option>
+                <option value="Chief Officer">Chief Officer</option>
+                <option value="2nd Officer">2nd / 3rd Officer</option>
+                <option value="Chief Engineer">Chief Engineer</option>
+                <option value="2nd Engineer">2nd / 3rd Engineer</option>
+                <option value="Deck/Engine Ratings">AB / Oiler / Ratings</option>
+              </select>
+            </div>
+
+            <div class="col-sm-6 col-md-3">
+              <label for="d2VesselFilter" class="form-label small fw-bold text-secondary">Vessel Type</label>
+              <select id="d2VesselFilter" class="form-select" onchange="renderDesign2Jobs()">
+                <option value="ALL">All Vessel Types</option>
+                <option value="Oil/Chem Tanker">Oil / Chemical Tanker</option>
+                <option value="Bulk Carrier">Bulk Carrier</option>
+                <option value="Container">Container Vessel</option>
+                <option value="General Cargo">General Cargo Vessel</option>
+              </select>
+            </div>
+
+            <div class="col-md-3 d-grid">
+              <button type="button" class="btn btn-outline-secondary" onclick="resetDesign2Filters()">
+                <i class="bi bi-arrow-counterclockwise me-1"></i> Reset All Filters
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MAIN 2-COLUMN RECRUITING LAYOUT (Job List + NOS Sidebar Widgets) -->
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="fw-bold mb-0">
+                Noble Ocean Open Vacancies (<span id="d2JobCount" class="text-teal">0</span>)
+              </h5>
+              <span class="small text-secondary"><i class="bi bi-clock me-1"></i>Sorted by Urgent Joining</span>
+            </div>
+            <div id="d2JobList" class="d-flex flex-column gap-3"></div>
+          </div>
+
+          <div class="col-lg-4">
+            <!-- NOS Training & Pool Crew Card -->
+            <div id="d2-training" class="card border-0 shadow-sm rounded-4 mb-4">
+              <div class="card-body p-4">
+                <span class="badge bg-info bg-opacity-10 text-info fw-bold mb-2">NOS TRAINING &amp; POOL CREW</span>
+                <h5 class="fw-bold">Prepare for Owner Interviews</h5>
+                <p class="small text-secondary">
+                  Noble Ocean runs a dedicated <strong>5-day in-person training course + 2-night Zoom preparation</strong> covering Maritime English, safety knowledge, and real sea-experience sharing before owner interviews.
+                </p>
+                <div class="d-grid gap-2">
+                  <button
+                    class="btn btn-teal"
+                    data-bs-toggle="modal"
+                    data-bs-target="#applyModal"
+                    onclick="openApplyModal('NOS Standby Pool Crew & Training Intake')"
+                  >
+                    Join NOS Pool Crew
+                  </button>
+                  <a
+                    href="https://web.facebook.com/nobleocean"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-outline-primary btn-sm"
+                  >
+                    <i class="bi bi-facebook me-1"></i> Follow Daily Posts on Facebook
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Shipowner / Principal CTA Card -->
+            <div id="d2-employers" class="card border-0 bg-navy text-white rounded-4 shadow-sm">
+              <div class="card-body p-4">
+                <h5 class="fw-bold text-warning"><i class="bi bi-building-check me-2"></i>For Shipowners &amp; Managers</h5>
+                <p class="small opacity-75">
+                  Noble Ocean Shipping acts as your dedicated Myanmar crew manning partner—handling full candidate screening, certificate verification, CV packaging, and seamless deployment onshore and onboard.
+                </p>
+                <ul class="list-unstyled small mb-3">
+                  <li class="mb-1"><i class="bi bi-check2 text-info me-2"></i>Tanker, Bulk, Container &amp; General Cargo</li>
+                  <li class="mb-1"><i class="bi bi-check2 text-info me-2"></i>Viber, WhatsApp, WeChat &amp; Skype Support</li>
+                  <li><i class="bi bi-check2 text-info me-2"></i>Email: info@nobleoceanshipping.com</li>
+                </ul>
+                <button
+                  class="btn btn-gold btn-sm w-100"
+                  data-bs-toggle="modal"
+                  data-bs-target="#applyModal"
+                  onclick="openApplyModal('Shipowner / Principal Crew Request')"
+                >
+                  Request Myanmar Crew Shortlist
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <!-- END OF DESIGN 2 -->
+
+
+  <!-- =========================================================================
+       =========================================================================
+       DESIGN 3: SPLIT-SCREEN MODERN LAYOUT
+       Best for: Sleek modern presentation serving both Myanmar Seafarers & Principals
+       =========================================================================
+       ========================================================================= -->
+  <div id="design-3" class="design-view">
+
+    <!-- DESIGN 3 MINIMAL CLEAN NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+      <div class="container-fluid px-lg-5">
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#">
+          <svg width="38" height="38"><use href="#brand-logo-svg"></use></svg>
+          <span>NOBLE OCEAN <span class="fw-light text-secondary">SHIPPING</span></span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#d3Navbar">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="d3Navbar">
+          <ul class="navbar-nav mx-auto gap-lg-4">
+            <li class="nav-item"><a class="nav-link fw-semibold" href="#d3-dual">Seafarers &amp; Principals</a></li>
+            <li class="nav-item"><a class="nav-link fw-semibold" href="#d3-jobs">Open Vacancies</a></li>
+            <li class="nav-item"><a class="nav-link fw-semibold" href="#shared-footer">Yangon Office</a></li>
+          </ul>
+          <div class="d-flex gap-2 mt-3 mt-lg-0">
+            <a
+              href="https://web.facebook.com/nobleocean"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline-primary btn-sm px-3"
+            >
+              <i class="bi bi-facebook me-1"></i> Facebook
+            </a>
+            <button
+              class="btn btn-teal btn-sm px-3"
+              data-bs-toggle="modal"
+              data-bs-target="#applyModal"
+              onclick="openApplyModal('Noble Ocean Fast-Track Crew Application')"
+            >
+              Apply Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- DESIGN 3 HERO: 50/50 SPLIT SCREEN -->
+    <section class="container-fluid p-0">
+      <div class="row g-0 d3-split-section">
+
+        <!-- LEFT HALF (50% on lg+): Recruitment Action & Instant Rank Matcher -->
+        <div class="col-lg-6 d3-left-pane p-4 p-md-5 p-xl-5">
+          <div class="mx-auto" style="max-width: 540px;">
+            <span class="badge text-teal border border-info px-3 py-2 rounded-pill mb-3" style="background: rgba(14,165,164,0.12);">
+              <i class="bi bi-patch-check-fill me-1"></i> Noble Ocean Shipping Co., Ltd. &bull; Myanmar
+            </span>
+
+            <h1 class="display-5 fw-bold text-dark lh-sm mb-3">
+              Trusted Ship Management. <br />
+              <span class="text-teal">Top Myanmar Seafarers.</span>
+            </h1>
+
+            <p class="text-secondary fs-6 mb-4">
+              Guided by Integrity, Sustainability, Tradition &amp; Innovation—we connect Deck &amp; Engine Officers, Ratings, and Standby Pool Crew with Oil/Chemical Tankers, Bulk Carriers, Container, and General Cargo fleets worldwide.
+            </p>
+
+            <div class="p-3 p-sm-4 rounded-4 border bg-light mb-4">
+              <div class="fw-bold small text-uppercase text-secondary mb-2">
+                <i class="bi bi-lightning-charge-fill text-warning me-1"></i> Quick Rank Application
+              </div>
+              <div class="row g-2">
+                <div class="col-sm-7">
+                  <select id="d3QuickRank" class="form-select">
+                    <option value="Master">Master / Captain</option>
+                    <option value="Chief Officer">Chief Officer</option>
+                    <option value="2nd Officer">2nd / 3rd Officer</option>
+                    <option value="Chief Engineer">Chief Engineer</option>
+                    <option value="2nd Engineer">2nd / 3rd Engineer</option>
+                    <option value="Deck/Engine Ratings">AB / Oiler / Ratings</option>
+                  </select>
+                </div>
+                <div class="col-sm-5 d-grid">
+                  <button
+                    type="button"
+                    class="btn btn-teal"
+                    onclick="openApplyModal(document.getElementById('d3QuickRank').value + ' - Noble Ocean Fast Track')"
+                    data-bs-toggle="modal"
+                    data-bs-target="#applyModal"
+                  >
+                    Fast-Track Apply
+                  </button>
+                </div>
+              </div>
+              <div class="d-flex flex-wrap gap-3 mt-3 small text-secondary">
+                <span><i class="bi bi-whatsapp text-success me-1"></i> Viber / WhatsApp: 09420013192</span>
+                <span><i class="bi bi-chat-dots-fill text-primary me-1"></i> WeChat &amp; Skype Ready</span>
+              </div>
+            </div>
+
+            <div class="d-flex flex-wrap align-items-center gap-4 text-secondary small fw-semibold">
+              <div><i class="bi bi-award-fill text-warning me-1"></i> Integrity</div>
+              <div><i class="bi bi-leaf-fill text-success me-1"></i> Sustainability</div>
+              <div><i class="bi bi-compass-fill text-info me-1"></i> Tradition &amp; Innovation</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT HALF (50% on lg+): Visual Oil Tanker SVG Showcase -->
+        <div class="col-lg-6 d3-right-pane p-4 p-md-5">
+          <div class="mx-auto w-100" style="max-width: 580px;">
+            <div class="row g-3 mb-4">
+              <div class="col-6">
+                <div class="d3-floating-stat">
+                  <div class="small text-info fw-semibold">CREW TRAINING</div>
+                  <div class="fs-5 fw-bold">5-Day + Zoom Prep</div>
+                  <div class="small opacity-75">English, Safety &amp; Interview</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="d3-floating-stat">
+                  <div class="small text-warning fw-semibold">ACTIVE DEPLOYMENTS</div>
+                  <div class="fs-5 fw-bold">Tanker &amp; Bulk Fleets</div>
+                  <div class="small opacity-75">Singapore &amp; Regional Ports</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CUSTOM INLINE SVG ILLUSTRATION: VLCC OIL / CHEMICAL TANKER AT SEA -->
+            <svg
+              viewBox="0 0 600 340"
+              width="100%"
+              xmlns="http://www.w3.org/2000/svg"
+              class="rounded-4 shadow-lg mb-4"
+              aria-label="SVG illustration of a modern oil and chemical tanker for Noble Ocean Shipping"
+            >
+              <defs>
+                <linearGradient id="d3Sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#051629" />
+                  <stop offset="100%" stop-color="#0f3e5f" />
+                </linearGradient>
+                <linearGradient id="d3Water" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0a4a6b" />
+                  <stop offset="100%" stop-color="#041c30" />
+                </linearGradient>
+              </defs>
+              <rect width="600" height="340" rx="16" fill="url(#d3Sky)" />
+              <circle cx="485" cy="82" r="36" fill="#f59e0b" opacity="0.22" />
+              <circle cx="485" cy="82" r="22" fill="#fbbf24" opacity="0.85" />
+              <g transform="translate(72,72)" stroke="#38bdf8" stroke-opacity="0.25" fill="none">
+                <circle r="34" stroke-dasharray="4 4" />
+                <circle r="20" />
+                <path d="M0 -42 L0 42 M-42 0 L42 0" />
+              </g>
+              <g class="svg-ship-bob">
+                <rect x="135" y="196" width="260" height="10" fill="#0ea5a4" />
+                <line x1="150" y1="191" x2="385" y2="191" stroke="#e2e8f0" stroke-width="3" />
+                <path d="M265 196 L265 152 L305 135" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" />
+                <line x1="265" y1="168" x2="294" y2="140" stroke="#cbd5e1" stroke-width="1.5" />
+                <rect x="400" y="128" width="76" height="82" rx="2" fill="#f8fafc" />
+                <rect x="390" y="142" width="94" height="16" rx="2" fill="#e2e8f0" />
+                <rect x="398" y="146" width="76" height="7" fill="#0f172a" />
+                <rect x="404" y="148" width="20" height="3" fill="#fbbf24" />
+                <rect x="434" y="148" width="20" height="3" fill="#38bdf8" />
+                <path d="M482 140 L510 140 L518 208 L480 208 Z" fill="#dc2626" />
+                <rect x="482" y="140" width="28" height="12" fill="#0f172a" />
+                <rect x="481" y="164" width="32" height="9" fill="#ffffff" />
+                <line x1="436" y1="128" x2="436" y2="88" stroke="#e2e8f0" stroke-width="2.5" />
+                <line x1="420" y1="104" x2="452" y2="104" stroke="#e2e8f0" stroke-width="2" />
+                <circle cx="436" cy="86" r="3" fill="#f59e0b" />
+                <path d="M58 202 L542 206 L526 254 L102 254 C78 240 66 222 58 202 Z" fill="#0f172a" />
+                <path d="M84 240 L530 240 L524 258 L102 258 Z" fill="#b91c1c" />
+                <text x="148" y="229" fill="#f8fafc" font-size="11" font-weight="700" letter-spacing="2.2" opacity="0.9">
+                  NOBLE OCEAN &bull; SAFETY FIRST
+                </text>
+              </g>
+              <rect x="0" y="252" width="600" height="88" fill="url(#d3Water)" />
+              <g class="svg-wave-animate">
+                <path d="M-40 264 Q 35 248, 110 264 T 260 264 T 410 264 T 560 264 T 680 264 L680 340 L-40 340 Z" fill="#07314c" opacity="0.85" />
+                <path d="M-20 294 Q 55 280, 130 294 T 280 294 T 430 294 T 580 294 T 680 294 L680 340 L-20 340 Z" fill="#041b2e" />
+              </g>
+            </svg>
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center small opacity-75 gap-2">
+              <span><i class="bi bi-envelope text-info me-1"></i> info@nobleoceanshipping.com</span>
+              <span><i class="bi bi-geo-alt-fill text-warning me-1"></i> Thingangyun, Yangon, Myanmar</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESIGN 3 DUAL-AUDIENCE SPLIT CARDS -->
+    <section id="d3-dual" class="py-5 bg-light border-top">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="p-4 p-lg-5 bg-white rounded-4 border h-100 shadow-sm">
+              <span class="badge bg-primary bg-opacity-10 text-primary mb-2">FOR MYANMAR SEAFARERS</span>
+              <h3 class="fw-bold">Join Noble Ocean's Crew Pool</h3>
+              <p class="text-secondary">
+                Submit your Sea-Service CV and scanned STCW/COC certificates digitally. Join our 5-day + Zoom pre-joining training and get matched with Tanker, Bulk, Container, and General Cargo principals.
+              </p>
+              <button
+                class="btn btn-teal"
+                data-bs-toggle="modal"
+                data-bs-target="#applyModal"
+                onclick="openApplyModal('Myanmar Seafarer Pool Registration')"
+              >
+                Submit Digital Sea-Service
+              </button>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="p-4 p-lg-5 bg-navy text-white rounded-4 h-100 shadow-sm">
+              <span class="badge bg-warning text-dark mb-2">FOR SHIPOWNERS &amp; SHIP MANAGERS</span>
+              <h3 class="fw-bold">Reliable Third-Party Crew Supply</h3>
+              <p class="opacity-75">
+                Optimize your vessel crew deployment with our trained, interview-ready Myanmar officers and ratings—backed by complete certificate scans, onshore reporting, and 24/7 digital communication.
+              </p>
+              <button
+                class="btn btn-gold"
+                data-bs-toggle="modal"
+                data-bs-target="#applyModal"
+                onclick="openApplyModal('Shipowner Manning Partnership Inquiry')"
+              >
+                Partner With Noble Ocean
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESIGN 3 COMPACT OPEN CONTRACTS GRID -->
+    <section id="d3-jobs" class="py-5 bg-white border-top">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+          <div>
+            <h3 class="fw-bold mb-0">Featured Noble Ocean Vacancies</h3>
+            <small class="text-secondary">Click Apply on any opening to send your sea-service details directly to our Yangon desk.</small>
+          </div>
+          <button class="btn btn-outline-secondary btn-sm" onclick="switchDesign('design-2')">
+            Filter All Vacancies in Recruiting View &rarr;
+          </button>
+        </div>
+
+        <div id="d3JobGrid" class="row g-3"></div>
+      </div>
+    </section>
+  </div>
+  <!-- END OF DESIGN 3 -->
+
+
+  <!-- =========================================================================
+       SHARED FOOTER — REAL NOBLE OCEAN SHIPPING CO., LTD. CONTACT DETAILS
+       Displayed cleanly at the bottom of all 3 designs
+       ========================================================================= -->
+  <footer id="shared-footer" class="bg-navy text-light py-5 border-top border-white border-opacity-10">
+    <div class="container">
+      <div class="row g-4">
+        <!-- Column 1: Company Identity & Social Links -->
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <svg width="36" height="36"><use href="#brand-logo-svg"></use></svg>
+            <span class="fw-bold fs-5">Noble Ocean Shipping Co., Ltd.</span>
+          </div>
+          <p class="small opacity-75">
+            Top-tier third-party ship manager, crew manning agency, and maritime training provider in Yangon, Myanmar—driven by Safety, Digitalization, and Sustainability.
+          </p>
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <a
+              href="https://web.facebook.com/nobleocean"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-sm btn-outline-light"
+            >
+              <i class="bi bi-facebook me-1"></i> Facebook Page
+            </a>
+            <a
+              href="https://wa.me/959420013192"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-sm btn-outline-success"
+            >
+              <i class="bi bi-whatsapp me-1"></i> WhatsApp / Viber
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 2: Office Addresses (Both official Yangon locations listed on nobleoceanshipping.com) -->
+        <div class="col-md-6 col-lg-4">
+          <h6 class="fw-bold text-warning mb-3"><i class="bi bi-geo-alt-fill me-1"></i> Yangon Office Address</h6>
+          <p class="small opacity-75 mb-2">
+            <strong class="text-white">Head Office:</strong><br />
+            No. (2+4), 4th Floor/B, Moe Myint San Condo,<br />
+            Thanthumar Road, Thingangyun Township,<br />
+            Yangon, Myanmar.
+          </p>
+          <!-- Note: Remove or edit the Operations Branch below if South Okkalapa is a previous office -->
+          <p class="small opacity-50 mb-0">
+            <strong class="text-light">Operations / Training Desk:</strong><br />
+            No. 423, Room-3(A), Yadanar Road, 12th Qtr, South Okkalapa Township, Yangon.
+          </p>
+        </div>
+
+        <!-- Column 3: Direct Contact Channels -->
+        <div class="col-md-6 col-lg-4">
+          <h6 class="fw-bold text-info mb-3"><i class="bi bi-headset me-1"></i> Crewing &amp; Inquiries</h6>
+          <ul class="list-unstyled small opacity-75 d-flex flex-column gap-2">
+            <li>
+              <i class="bi bi-telephone-fill text-warning me-2"></i>
+              <a href="tel:+959420013192" class="text-light text-decoration-none">+95 9 420013192 (09420013192)</a>
+            </li>
+            <li>
+              <i class="bi bi-envelope-fill text-info me-2"></i>
+              <a href="mailto:info@nobleoceanshipping.com" class="text-light text-decoration-none">info@nobleoceanshipping.com</a>
+            </li>
+            <li>
+              <i class="bi bi-envelope text-info me-2"></i>
+              <a href="mailto:nobleocean.nos@gmail.com" class="text-light text-decoration-none">nobleocean.nos@gmail.com</a>
+            </li>
+            <li>
+              <i class="bi bi-chat-dots-fill text-success me-2"></i>
+              Online Crewing: Viber &bull; WhatsApp &bull; WeChat &bull; Skype
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <hr class="border-white border-opacity-10 my-4" />
+      <div class="d-flex flex-wrap justify-content-between small opacity-50 gap-2">
+        <span>&copy; 2026 Noble Ocean Shipping Co., Ltd. (Myanmar). All rights reserved.</span>
+        <span>Website: www.nobleoceanshipping.com</span>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- =========================================================================
+       SHARED 1-CLICK DIGITAL APPLICATION MODAL
+       Upgrades Noble Ocean's old downloadable Word CV workflow into a clean online form
+       ========================================================================= -->
+  <div class="modal fade" id="applyModal" tabindex="-1" aria-labelledby="applyModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg">
+        <div class="modal-header bg-navy text-white border-0 py-3 px-4">
+          <div>
+            <span class="badge bg-warning text-dark mb-1">NOBLE OCEAN SHIPPING CO., LTD.</span>
+            <h5 class="modal-title fw-bold" id="applyModalLabel">Online Sea-Service &amp; Crew Application</h5>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body p-4">
+          <div class="alert alert-info py-2 px-3 small d-flex align-items-center gap-2 mb-3">
+            <i class="bi bi-briefcase-fill"></i>
+            <span>Applying for: <strong id="modalJobTitle">Noble Ocean Crew Pool</strong></span>
+          </div>
+
+          <form id="digitalApplyForm" onsubmit="handleApplicationSubmit(event)">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label small fw-bold">Full Name (As in Passport / CDC) *</label>
+                <input type="text" class="form-control" required placeholder="e.g. Capt. Kyaw Zin" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-bold">Viber / WhatsApp / Phone Number *</label>
+                <input type="tel" class="form-control" required placeholder="+95 9..." />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label small fw-bold">Rank Applied For *</label>
+                <select class="form-select" required>
+                  <option value="">Choose...</option>
+                  <option>Master / Captain</option>
+                  <option>Chief Officer</option>
+                  <option>2nd / 3rd Officer</option>
+                  <option>Chief Engineer</option>
+                  <option>2nd / 3rd Engineer</option>
+                  <option>Electro-Technical Officer (ETO)</option>
+                  <option>Able Seaman (AB) / Bosun</option>
+                  <option>Oiler / Motorman / Wiper</option>
+                  <option>Chief Cook / Messman</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label small fw-bold">Vessel Experience *</label>
+                <select class="form-select" required>
+                  <option>Oil / Chemical Tanker</option>
+                  <option>Bulk Carrier</option>
+                  <option>Container Vessel</option>
+                  <option>General Cargo Vessel</option>
+                  <option>Other / Multi-Type</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label small fw-bold">Available Joining Date *</label>
+                <input type="date" class="form-control" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-bold">Interested in NOS 5-Day Pre-Joining Training?</label>
+                <select class="form-select">
+                  <option>Yes — Ready for Training &amp; Owner Interview</option>
+                  <option>Experienced / Immediate Standby Pool</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-bold">Preferred Contact App</label>
+                <select class="form-select">
+                  <option>Viber</option>
+                  <option>WhatsApp</option>
+                  <option>WeChat</option>
+                  <option>Skype / Email</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label small fw-bold">Attach CV &amp; Scanned Certificates (PDF / Word)</label>
+                <input type="file" class="form-control" accept=".pdf,.doc,.docx" />
+                <div class="form-text">
+                  Or email directly to <strong>info@nobleoceanshipping.com</strong> / <strong>nobleocean.nos@gmail.com</strong>
+                </div>
+              </div>
+            </div>
+
+            <div id="applySuccessAlert" class="alert alert-success mt-3 d-none">
+              <i class="bi bi-check-circle-fill me-2"></i>
+              <strong>Application Sent to Noble Ocean Crewing Desk!</strong> Our team will contact you via Viber/WhatsApp (+95 9 420013192) regarding interview and training schedules.
+            </div>
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-4">
+              <a href="tel:+959420013192" class="small text-secondary text-decoration-none">
+                <i class="bi bi-telephone me-1"></i> Need help? Call 09-420013192
+              </a>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-teal px-4">
+                  <i class="bi bi-send-fill me-1"></i> Submit Application
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =========================================================================
+       BOOTSTRAP 5.3 JAVASCRIPT BUNDLE (Includes Popper.js for Carousel & Modals)
+       ========================================================================= -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+
+
+  <!-- =========================================================================
+       APPLICATION JAVASCRIPT LOGIC
+       Handles:
+         1. Noble Ocean Shipping Vacancies Dataset (Tanker, Bulk, Container, General Cargo)
+         2. Switching between Design 1, Design 2, and Design 3
+         3. Syncing Design 1's Full-Screen Photo Carousel with thumbnails & gallery
+         4. Shared 1-Click Digital Application Modal
+       ========================================================================= -->
+  <script>
+    /* -------------------------------------------------------------------------
+       1. NOBLE OCEAN SHIPPING VACANCIES DATASET
+       Tailored to NOS's exact vessel types: Tanker, Bulk Carrier, Container, General Cargo
+       Edit salaries, joining ports, or ranks here to update all 3 layouts at once!
+       ------------------------------------------------------------------------- */
+    const MARITIME_VACANCIES = [
+      {
+        id: 1,
+        rank: "Master",
+        title: "Master / Captain (Oil & Chemical Tanker)",
+        vesselType: "Oil/Chem Tanker",
+        dwt: "45,000 - 115,000 DWT",
+        engine: "MAN B&W / Wartsila",
+        wage: "Competitive USD Scale",
+        contract: "4 ± 1 Months",
+        joining: "Urgent (Singapore Port)",
+        flag: "International Flag",
+        perks: ["Tanker Experience Required", "Owner Interview Prep", "NOS Pool Priority"],
+        urgent: true
+      },
+      {
+        id: 2,
+        rank: "Chief Officer",
+        title: "Chief Officer (Oil / Chemical Tanker)",
+        vesselType: "Oil/Chem Tanker",
+        dwt: "50,000 DWT",
+        engine: "MAN B&W 6S50ME",
+        wage: "Competitive USD Scale",
+        contract: "4 - 6 Months",
+        joining: "Urgent (Singapore / Regional)",
+        flag: "Panama / Marshall Islands",
+        perks: ["Advanced Oil/Chem COP", "Viber / WhatsApp Fast Track"],
+        urgent: true
+      },
+      {
+        id: 3,
+        rank: "Chief Engineer",
+        title: "Chief Engineer (Bulk Carrier)",
+        vesselType: "Bulk Carrier",
+        dwt: "58,000 - 82,000 DWT",
+        engine: "MAN B&W 6S60MC",
+        wage: "Competitive USD Scale",
+        contract: "4 - 6 Months",
+        joining: "Next Crew Change (Bangladesh / SG)",
+        flag: "Panama",
+        perks: ["Bulk Fleet Experience", "Rejoining Bonus"],
+        urgent: true
+      },
+      {
+        id: 4,
+        rank: "2nd Engineer",
+        title: "2nd & 3rd Engineer (Container Vessel)",
+        vesselType: "Container",
+        dwt: "2,800 - 8,500 TEU",
+        engine: "MAN B&W / Sulzer",
+        wage: "Competitive USD Scale",
+        contract: "6 ± 1 Months",
+        joining: "End of Month",
+        flag: "Singapore / Liberia",
+        perks: ["Myanmar Officers Welcome", "Fast Screening"],
+        urgent: false
+      },
+      {
+        id: 5,
+        rank: "2nd Officer",
+        title: "2nd & 3rd Officer (General Cargo / Bulk)",
+        vesselType: "General Cargo",
+        dwt: "18,000 - 38,000 DWT",
+        engine: "Mitsubishi / MAN B&W",
+        wage: "Competitive USD Scale",
+        contract: "6 - 8 Months",
+        joining: "Urgent",
+        flag: "Panama",
+        perks: ["ECDIS Valid", "NOS 5-Day Training Included"],
+        urgent: true
+      },
+      {
+        id: 6,
+        rank: "Deck/Engine Ratings",
+        title: "AB, Bosun, Oiler & Standby Pool Crew",
+        vesselType: "Bulk Carrier",
+        dwt: "Tanker / Bulk / Container / General Cargo",
+        engine: "All Fleet Engine Types",
+        wage: "ITF / Standard Fleet Scale",
+        contract: "8 - 9 Months",
+        joining: "Ongoing NOS Pool Intake",
+        flag: "Multiple Flags",
+        perks: ["COP II/5 & III/5", "English + Safety Training", "Standby Pool Roster"],
+        urgent: false
+      }
+    ];
+
+    /* -------------------------------------------------------------------------
+       2. DESIGN SWITCHER CONTROLLER (Toggle Design 1 / Design 2 / Design 3)
+       ------------------------------------------------------------------------- */
+    function switchDesign(designId) {
+      document.querySelectorAll(".design-view").forEach((section) => {
+        section.classList.remove("active-design");
+      });
+
+      const targetSection = document.getElementById(designId);
+      if (targetSection) {
+        targetSection.classList.add("active-design");
+      }
+
+      document.querySelectorAll(".switcher-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.targetDesign === designId);
+      });
+
+      localStorage.setItem("selectedMaritimeDesign", designId);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".switcher-btn").forEach((button) => {
+      button.addEventListener("click", () => {
+        switchDesign(button.dataset.targetDesign);
+      });
+    });
+
+    /* -------------------------------------------------------------------------
+       3. DESIGN 1 PHOTO CAROUSEL SYNC (Thumbnails + Gallery Jump-to-Slide)
+       ------------------------------------------------------------------------- */
+    function setupDesign1PhotoSync() {
+      const carouselEl = document.getElementById("d1PhotoCarousel");
+      if (!carouselEl) return;
+
+      carouselEl.addEventListener("slide.bs.carousel", (event) => {
+        document.querySelectorAll(".d1-thumb-btn").forEach((thumb) => {
+          thumb.classList.toggle(
+            "active-thumb",
+            Number(thumb.dataset.thumbIndex) === event.to
+          );
+        });
+      });
+    }
+
+    function jumpToHeroSlide(slideIndex) {
+      const carouselEl = document.getElementById("d1PhotoCarousel");
+      if (!carouselEl) return;
+      const carouselInstance = bootstrap.Carousel.getOrCreateInstance(carouselEl);
+      carouselInstance.to(slideIndex);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* -------------------------------------------------------------------------
+       4. RENDER VACANCIES FOR DESIGN 1 (Card Grid)
+       ------------------------------------------------------------------------- */
+    function renderDesign1Jobs(rankFilter = "ALL", vesselFilter = "ALL") {
+      const container = document.getElementById("d1JobGrid");
+      const filtered = MARITIME_VACANCIES.filter((job) => {
+        const matchRank = rankFilter === "ALL" || job.rank === rankFilter;
+        const matchVessel = vesselFilter === "ALL" || job.vesselType === vesselFilter;
+        return matchRank && matchVessel;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="col-12 text-center py-4 text-secondary">
+            <i class="bi bi-compass fs-2 d-block mb-2"></i>
+            No exact matches right now. Register in Noble Ocean's Standby Pool Crew to get contacted first!
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map(
+          (job) => `
+          <div class="col-md-6 col-lg-4">
+            <div class="maritime-card p-4 h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <span class="badge bg-primary bg-opacity-10 text-primary">${job.vesselType}</span>
+                  ${job.urgent ? '<span class="badge bg-danger">URGENT</span>' : '<span class="badge bg-secondary">OPEN</span>'}
+                </div>
+                <h5 class="fw-bold mb-1">${job.title}</h5>
+                <div class="text-success fw-bold small mb-3">${job.wage}</div>
+                <ul class="list-unstyled small text-secondary mb-3">
+                  <li><i class="bi bi-ship me-2"></i>${job.dwt}</li>
+                  <li><i class="bi bi-calendar-event me-2"></i>Contract: ${job.contract}</li>
+                  <li><i class="bi bi-clock-history me-2"></i>Joining: ${job.joining}</li>
+                </ul>
+              </div>
+              <button
+                class="btn btn-teal btn-sm w-100"
+                data-bs-toggle="modal"
+                data-bs-target="#applyModal"
+                onclick="openApplyModal('${job.title}')"
+              >
+                Apply Now
+              </button>
+            </div>
+          </div>`
+        )
+        .join("");
+    }
+
+    function runDesign1Search() {
+      const rank = document.getElementById("d1QuickRank").value;
+      const vessel = document.getElementById("d1QuickVessel").value;
+      renderDesign1Jobs(rank, vessel);
+      document.getElementById("d1-vacancies").scrollIntoView({ behavior: "smooth" });
+    }
+
+    /* -------------------------------------------------------------------------
+       5. RENDER VACANCIES FOR DESIGN 2 (Detailed Recruiting Portal List)
+       ------------------------------------------------------------------------- */
+    function renderDesign2Jobs() {
+      const keyword = document.getElementById("d2Keyword").value.trim().toLowerCase();
+      const rank = document.getElementById("d2RankFilter").value;
+      const vessel = document.getElementById("d2VesselFilter").value;
+
+      const filtered = MARITIME_VACANCIES.filter((job) => {
+        const matchRank = rank === "ALL" || job.rank === rank;
+        const matchVessel = vessel === "ALL" || job.vesselType === vessel;
+        const searchableText = `${job.title} ${job.vesselType} ${job.engine} ${job.joining} ${job.perks.join(" ")}`.toLowerCase();
+        const matchKeyword = !keyword || searchableText.includes(keyword);
+        return matchRank && matchVessel && matchKeyword;
+      });
+
+      document.getElementById("d2JobCount").textContent = filtered.length;
+      const listEl = document.getElementById("d2JobList");
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-5 bg-white rounded-4 border text-center">
+            <i class="bi bi-search fs-2 text-secondary mb-2 d-block"></i>
+            <h6 class="fw-bold">No vacancies match those filters</h6>
+            <p class="small text-secondary mb-3">Try resetting filters or submit your CV to join Noble Ocean's Standby Pool Crew.</p>
+            <button class="btn btn-sm btn-outline-primary" onclick="resetDesign2Filters()">Reset Filters</button>
+          </div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .map(
+          (job) => `
+          <div class="maritime-card p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+              <div>
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                  ${job.urgent ? '<span class="badge bg-danger">URGENT JOINING</span>' : ""}
+                  <span class="badge bg-light text-dark border">${job.vesselType}</span>
+                  <span class="badge bg-light text-secondary border">${job.flag}</span>
+                </div>
+                <h5 class="fw-bold mb-0">${job.title}</h5>
+              </div>
+              <span class="badge rounded-pill d2-salary-pill px-3 py-2">${job.wage}</span>
+            </div>
+
+            <div class="row g-2 small text-secondary my-2">
+              <div class="col-sm-4"><i class="bi bi-speedometer2 me-1 text-teal"></i><strong>Size:</strong> ${job.dwt}</div>
+              <div class="col-sm-4"><i class="bi bi-gear-wide-connected me-1 text-teal"></i><strong>Engine:</strong> ${job.engine}</div>
+              <div class="col-sm-4"><i class="bi bi-calendar3 me-1 text-teal"></i><strong>Contract:</strong> ${job.contract}</div>
+            </div>
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-3 mt-2 border-top">
+              <div class="d-flex flex-wrap gap-1">
+                ${job.perks.map((p) => `<span class="badge bg-info bg-opacity-10 text-dark fw-normal">${p}</span>`).join("")}
+              </div>
+              <button
+                class="btn btn-teal btn-sm px-3"
+                data-bs-toggle="modal"
+                data-bs-target="#applyModal"
+                onclick="openApplyModal('${job.title}')"
+              >
+                Apply Now <i class="bi bi-arrow-right-short"></i>
+              </button>
+            </div>
+          </div>`
+        )
+        .join("");
+    }
+
+    function resetDesign2Filters() {
+      document.getElementById("d2Keyword").value = "";
+      document.getElementById("d2RankFilter").value = "ALL";
+      document.getElementById("d2VesselFilter").value = "ALL";
+      renderDesign2Jobs();
+    }
+
+    /* -------------------------------------------------------------------------
+       6. RENDER VACANCIES FOR DESIGN 3 (Compact Split-Screen Bottom Grid)
+       ------------------------------------------------------------------------- */
+    function renderDesign3Jobs() {
+      const container = document.getElementById("d3JobGrid");
+      container.innerHTML = MARITIME_VACANCIES.slice(0, 4)
+        .map(
+          (job) => `
+          <div class="col-md-6">
+            <div class="maritime-card p-3 d-flex flex-wrap justify-content-between align-items-center gap-3">
+              <div>
+                <div class="small text-teal fw-bold">${job.vesselType} &bull; ${job.contract}</div>
+                <div class="fw-bold">${job.title}</div>
+                <div class="small text-secondary">${job.joining} &bull; ${job.dwt}</div>
+              </div>
+              <button
+                class="btn btn-outline-dark btn-sm"
+                data-bs-toggle="modal"
+                data-bs-target="#applyModal"
+                onclick="openApplyModal('${job.title}')"
+              >
+                Apply
+              </button>
+            </div>
+          </div>`
+        )
+        .join("");
+    }
+
+    /* -------------------------------------------------------------------------
+       7. SHARED DIGITAL APPLICATION MODAL HANDLERS
+       ------------------------------------------------------------------------- */
+    function openApplyModal(jobTitle) {
+      document.getElementById("modalJobTitle").textContent = jobTitle;
+      document.getElementById("applySuccessAlert").classList.add("d-none");
+      document.getElementById("digitalApplyForm").reset();
+    }
+
+    function handleApplicationSubmit(event) {
+      event.preventDefault();
+      document.getElementById("applySuccessAlert").classList.remove("d-none");
+    }
+
+    /* -------------------------------------------------------------------------
+       8. INITIALIZE PAGE ON LOAD
+       ------------------------------------------------------------------------- */
+    document.addEventListener("DOMContentLoaded", () => {
+      setupDesign1PhotoSync();
+      renderDesign1Jobs();
+      renderDesign2Jobs();
+      renderDesign3Jobs();
+
+      const savedDesign = localStorage.getItem("selectedMaritimeDesign");
+      if (savedDesign && document.getElementById(savedDesign)) {
+        switchDesign(savedDesign);
+      }
+    });
+  </script>
 </body>
 </html>
